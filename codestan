@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODE STAN | Dimensional Web Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base & Variables --- */
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --accent: #ff0055;
+            --deep-bg: #030508;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--deep-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- Particle Canvas Background --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a101f 0%, #000000 100%);
+        }
+
+        /* --- Header --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* --- EXTRAORDINARY PROFILE ANIMATION --- */
+        .hero-img-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Glitching Image */
+        .hero-img-box {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            z-index: 10;
+            border-radius: 50%;
+            overflow: hidden;
+            /* Glitch Animation */
+            animation: glitchMain 5s infinite steps(1);
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.2);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        /* Cyber Scan Line Overlay */
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 255, 255, 0.4) 50%, transparent 100%);
+            background-size: 100% 10px;
+            animation: scan 3s linear infinite;
+            z-index: 11;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Glitch Keyframes */
+        @keyframes glitchMain {
+            0% { transform: translate(0); filter: hue-rotate(0deg); }
+            2% { transform: translate(-2px, 3px); filter: hue-rotate(90deg); }
+            4% { transform: translate(2px, -3px); filter: hue-rotate(180deg); }
+            6% { transform: translate(0); filter: hue-rotate(0deg); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 -100vh; }
+            100% { background-position: 0 100vh; }
+        }
+
+        /* RGB Split Layers (Clones for depth) */
+        .img-clone {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: url('https://z-cdn-media.chatglm.cn/files/e39ee0bd-c78a-4a8c-bf20-f875d98b5263.png?auth_key=1873230646-ec60279f0ae540d5b7c136745872878d-0-ee967b4630333a442df6cce4f5838ad6');
+            background-size: cover;
+            z-index: 9;
+            mix-blend-mode: screen;
+        }
+        .clone-1 {
+            animation: glitchLayer1 4s infinite;
+            background-position: 2px 0;
+            filter: hue-rotate(90deg);
+            opacity: 0.5;
+        }
+        .clone-2 {
+            animation: glitchLayer2 4s infinite;
+            background-position: -2px 0;
+            filter: hue-rotate(220deg);
+            opacity: 0.5;
+        }
+
+        @keyframes glitchLayer1 {
+            0%, 90% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
+            92% { clip-path: inset(10% 0 60% 0); transform: translate(-5px, -5px); opacity: 0.8; }
+            94% { clip-path: inset(40% 0 30% 0); transform: translate(5px, 5px); opacity: 0.8; }
+            96% { clip-path: inset(80% 0 10% 0); transform: translate(-2px); opacity: 0.5; }
+            100% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
+        }
+        @keyframes glitchLayer2 {
+            0%, 85% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
+            87% { clip-path: inset(20% 0 50% 0); transform: translate(5px, 5px); opacity: 0.8; }
+            89% { clip-path: inset(60% 0 10% 0); transform: translate(-5px); opacity: 0.8; }
+            91% { clip-path: inset(0 0 0 0); transform: translate(0); opacity: 0; }
+        }
+
+        /* The Infinity Spin Rings */
+        .orbit-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            animation: orbitSpin 6s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .ring-1 { width: 220px; height: 220px; animation-duration: 8s; }
+        .ring-2 { width: 260px; height: 260px; animation-duration: 12s; animation-direction: reverse; border-top-color: var(--accent); border-bottom-color: transparent; border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); border-top: none; border-bottom: none; }
+        .ring-3 { width: 300px; height: 300px; animation-duration: 15s; border-top: 1px dashed rgba(255,255,255,0.3); border-bottom: 1px dashed rgba(255,255,255,0.3); box-shadow: none; }
+
+        @keyframes orbitSpin {
+            0% { transform: rotateX(60deg) rotateZ(0deg); }
+            100% { transform: rotateX(60deg) rotateZ(360deg); }
+        }
+
+        /* Text */
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .typewriter {
+            font-size: 1.5rem;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            height: 30px;
+            text-align: center;
+            font-weight: 300;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Button */
+        .btn-magnetic {
+            position: relative;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 0px; /* Sharp corners for tech look */
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 10;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .btn-magnetic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--primary);
+            z-index: -1;
+            transition: transform 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+
+        .btn-magnetic:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-magnetic:hover {
+            color: var(--deep-bg);
+            box-shadow: 0 0 40px var(--primary);
+        }
+
+        /* --- Services --- */
+        .services { 
+            padding: 100px 20px; 
+            background: transparent; 
+            text-align: center; 
+            z-index: 2;
+        }
+        
+        .section-title { 
+            font-size: 2.5rem; 
+            margin-bottom: 60px; 
+            color: #fff; 
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .cards-container {
+            display: flex; justify-content: center; gap: 30px;
+            flex-wrap: wrap; max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            width: 320px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(32, 172, 223, 0.2);
+        }
+
+        .card-icon { font-size: 3rem; margin-bottom: 20px; display: block; filter: drop-shadow(0 0 10px var(--primary)); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: #ccc; line-height: 1.6; }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            padding: 100px 20px;
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .form-container {
+            background: rgba(0, 5, 15, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 20px; /* Rounded rectangle */
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+            position: relative;
+        }
+
+        /* Corner accents for form */
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px;
+            width: 20px; height: 20px;
+            border-top: 2px solid var(--secondary);
+            border-left: 2px solid var(--secondary);
+        }
+        .form-container::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; right: -2px;
+            width: 20px; height: 20px;
+            border-bottom: 2px solid var(--secondary);
+            border-right: 2px solid var(--secondary);
+        }
+
+        .form-title { text-align: center; margin-bottom: 30px; color: #fff; font-size: 2rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .form-group { margin-bottom: 25px; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: #25D366;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            clip-path: polygon(5% 0, 100% 0, 100% 70%, 95% 100%, 0 100%, 0 30%);
+        }
+
+        .btn-submit:hover {
+            background: #fff;
+            color: #25D366;
+        }
+
+        /* --- Chat Widget --- */
+        .chat-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 70px; height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            z-index: 1000;
+            border: none;
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 242, 255, 0.8); }
+            100% { box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); }
+        }
+
+        .chat-btn:hover { transform: rotate(15deg) scale(1.1); }
+        .chat-icon { font-size: 32px; color: black; }
+
+        .chat-popup {
+            position: fixed; bottom: 110px; right: 30px;
+            width: 350px; height: 500px;
+            background: rgba(5, 10, 20, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px 20px 0 20px;
+            border: 1px solid var(--primary);
+            display: none; flex-direction: column;
+            overflow: hidden;
+            z-index: 999;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .chat-header {
+            background: transparent;
+            padding: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-transform: uppercase;
+        }
+        .close-chat { cursor: pointer; font-size: 24px; transition: transform 0.2s; }
+        .close-chat:hover { transform: rotate(90deg); color: var(--accent); }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            color: #333;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 16px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+            line-height: 1.4;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .bot-msg { 
+            align-self: flex-start; 
+            border-bottom-left-radius: 2px;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(0, 242, 255, 0.02));
+            border: 1px solid rgba(0, 242, 255, 0.3);
+        }
+        .user-msg { 
+            align-self: flex-end; 
+            background: linear-gradient(135deg, var(--secondary), #4000aa);
+            border: none;
+        }
+        
+        .typing-indicator {
+            display: none; align-items: center; padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            align-self: flex-start; margin-bottom: 15px;
+            width: 50px;
+        }
+        .dot { height: 8px; width: 8px; background: var(--primary); border-radius: 50%; margin: 0 3px; animation: bounce 1s infinite; }
+        .dot:nth-child(2) { animation-delay: 0.1s; }
+        .dot:nth-child(3) { animation-delay: 0.2s; }
+
+        .chat-footer {
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            gap: 10px;
+            background: transparent;
+        }
+
+        .chat-input {
+            flex: 1; padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            outline: none; 
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .send-btn {
+            background: var(--primary); border: none;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .send-btn:hover { transform: scale(1.1); background: #fff; }
+        .send-icon { font-size: 20px; color: black; }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <header>
+        <div class="hero-img-container">
+            <!-- Infinity Rings -->
+            <div class="orbit-ring ring-1"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-ring ring-3"></div>
+
+            <!-- Profile Image with Glitch -->
+            <div class="hero-img-box">
+                <div class="img-clone clone-1"></div>
+                <div class="img-clone clone-2"></div>
+                <img src="https://z-cdn-media.chatglm.cn/files/e39ee0bd-c78a-4a8c-bf20-f875d98b5263.png?auth_key=1873230646-ec60279f0ae540d5b7c136745872878d-0-ee967b4630333a442df6cce4f5838ad6" alt="Code Stan" class="hero-img">
+                <div class="scan-line"></div>
+            </div>
+        </div>
+
+        <h1>CODE STAN</h1>
+        <div class="typewriter" id="typewriter"></div>
+        
+        <a href="#contact" class="btn-magnetic" id="magneticBtn">Start Your Project</a>
+    </header>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Services</h2>
+        
+        <div class="cards-container">
+            <div class="card">
+                <span class="card-icon">📍</span>
+                <h3>Google Maps Setup</h3>
+                <p>Dominate local search results with professional map integration.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">💻</span>
+                <h3>Elite Web Design</h3>
+                <p>Futuristic, high-performance designs built for conversion.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🚀</span>
+                <h3>Business Automation</h3>
+                <p>Smart systems to automate your workflow and scale operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="form-container">
+            <h2 class="form-title">Initialize Project</h2>
+            
+            <div id="requestForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="nameInput" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Direct Line</label>
+                    <input type="tel" class="form-input" id="phoneInput" placeholder="+234 000 000 0000">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Business Entity</label>
+                    <input type="text" class="form-input" id="businessInput" placeholder="John's Cafe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Required Service</label>
+                    <select class="form-select" id="serviceSelect">
+                        <option value="New Website">New Website</option>
+                        <option value="Google Maps Setup">Google Maps Setup</option>
+                        <option value="Both">Complete Package</option>
+                    </select>
+                </div>
+
+                <button class="btn-submit" onclick="sendToWhatsApp()">
+                    <span>Transmit Request</span>
+                    <span>⚡</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Widget -->
+    <button class="chat-btn" onclick="toggleChat()">
+        <span class="chat-icon">💬</span>
+    </button>
+
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-header">
+            <span>🤖 Stan-Bot</span>
+            <span class="close-chat" onclick="toggleChat()">×</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Type message...">
+            <button class="send-btn" onclick="handleSend()">
+                <span class="send-icon">➤</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Particle System ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = `rgba(0, 242, 255, ${Math.random() * 0.5 + 0.2})`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if(this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if(this.y > canvas.height || this.y < 0) this.speedY *= -1;
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if(distance < 150) {
+                    this.x -= dx * 0.02;
+                    this.y -= dy * 0.02;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for(let i = 0; i < 80; i++) { particles.push(new Particle()); }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            connectParticles();
+            for(let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        function connectParticles() {
+            for(let i = 0; i < particles.length; i++) {
+                for(let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if(distance < 120) {
+                        ctx.strokeStyle = `rgba(0, 242, 255, ${0.1 - distance/1200})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        initParticles();
+        animateParticles();
+
+        // --- 2. Magnetic Button ---
+        const magneticBtn = document.getElementById('magneticBtn');
+        magneticBtn.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            this.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+        magneticBtn.addEventListener('mouseleave', function() {
+            this.style.transform = `translate(0px, 0px)`;
+        });
+
+        // --- 3. Typewriter ---
+        const texts = ["FUTURE IS NOW.", "DESIGN THE IMPOSSIBLE.", "I AM CODE STAN."];
+        let count = 0, index = 0, currentText = '', letter = '';
+        (function type() {
+            if (count === texts.length) count = 0;
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            document.getElementById('typewriter').textContent = letter;
+            if (letter.length === currentText.length) { count++; index = 0; setTimeout(type, 2000); }
+            else setTimeout(type, 100);
+        }());
+
+        // --- 4. WhatsApp ---
+        function sendToWhatsApp() {
+            const name = document.getElementById('nameInput').value;
+            const phone = document.getElementById('phoneInput').value;
+            const business = document.getElementById('businessInput').value;
+            const service = document.getElementById('serviceSelect').value;
+
+            if(name.trim() === '' || business.trim() === '') {
+                alert("Please fill in your name and business name.");
+                return;
+            }
+
+            const message = `Hello Stanley! New Project Request.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Business:* ${business}%0A*Service:* ${service}`;
+            const phoneNumber = "2349041258460"; 
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        // --- 5. Chat Bot ---
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const chatPopup = document.getElementById('chatPopup');
+        const typingIndicator = document.getElementById('typingIndicator');
+        let isOpen = false;
+
+        function toggleChat() {
+            isOpen = !isOpen;
+            chatPopup.style.display = isOpen ? 'flex' : 'none';
+            if (isOpen && chatBody.querySelectorAll('.chat-message').length === 0) {
+                setTimeout(() => addBotMessage("👋 Greetings. System ready. How may I assist your project?"), 500);
+            }
+        }
+
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            chatInput.value = '';
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                addBotMessage(generateBotReply(text));
+            }, 1000);
+        }
+
+        function addUserMessage(text) {
+            const div = document.createElement('div');
+            div.classList.add('chat-message', 'user-msg');
+            div.textContent = text;
+            chatBody.insertBefore(div, typingIndicator);
+            scrollToBottom();
+        }
+
+        function addBotMessage(text) {
+            const div = document.createElement('div');
+            div.classList.add('chat-message', 'bot-msg');
+            div.textContent = text;
+            chatBody.insertBefore(div, typingIndicator);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() { chatBody.scrollTop = chatBody.scrollHeight; }
+
+        function generateBotReply(input) {
+            const lowerInput = input.toLowerCase();
+            if (lowerInput.includes('website') || lowerInput.includes('site')) return "My web solutions are built for speed and conversion. Proceed to the form below to initialize.";
+            if (lowerInput.includes('google') || lowerInput.includes('map')) return "I can optimize your local presence. Fill out the contact form to begin.";
+            if (lowerInput.includes('price') || lowerInput.includes('cost')) return "Pricing is custom-tailored to your needs. Please submit a request below.";
+            if (lowerInput.includes('hi') || lowerInput.includes('hello')) return "Hello! 👋 Ready to build the future?";
+            return "I can help with websites and Google Maps. Would you like to proceed?";
+        }
+
+        chatInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") handleSend();
+        });
+    </script>
+</body>
+</html>
